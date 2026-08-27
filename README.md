@@ -1,122 +1,66 @@
-# 💪 Muscle Bros — Full-Stack Web Application
+# Muscle Bros — Full-Stack Membership Platform
 
-A production-grade platform for **Muscle Bros**, a UK youth-empowerment charity that uses
-weight training, free supplements and mentorship to keep young men off the streets and
-build disciplined, purposeful lives.
+A full-stack web platform built for a UK youth-empowerment gym and mentorship program, combining membership management, subscriptions, email automation, an AI support assistant, and an administrative dashboard.
 
-> **Theme:** Warm Gym — a light, cream/sand palette with **terracotta** + **forest-green**
-> accents (no more dark/black template).
+## Highlights
 
----
+- User registration and JWT authentication
+- Membership/subscription workflows
+- FastAPI backend with PostgreSQL and Redis
+- Next.js 14 frontend with TypeScript
+- Groq-powered AI support assistant
+- Background email automation
+- Admin dashboard and content management
+- Docker Compose development environment
+- Rate limiting and role-based access control
 
-## 🧱 Tech Stack
+## Architecture
 
-| Layer | Tech |
+```text
+Next.js 14 Frontend
+        │
+        ▼
+FastAPI REST API
+   ┌────┼──────────┐
+   ▼    ▼          ▼
+PostgreSQL Redis  Background Tasks
+                  │
+                  ▼
+               Email / AI
+```
+
+## Tech Stack
+
+| Layer | Technology |
 |---|---|
-| Frontend | Next.js 14 (App Router) · TypeScript · Tailwind CSS · Framer Motion |
-| Backend | FastAPI · SQLAlchemy (async) · PostgreSQL · Redis |
-| Auth | JWT access + refresh tokens · **bcrypt** password hashing |
-| AI | **Groq** (`llama-3.3-70b-versatile`) — public support assistant |
-| Email | Gmail SMTP via `aiosmtplib` (async, background) |
-| DevOps | Docker Compose · APScheduler (expiry job) |
+| Frontend | Next.js 14, TypeScript, Tailwind CSS, Framer Motion |
+| Backend | FastAPI, SQLAlchemy |
+| Database | PostgreSQL |
+| Cache | Redis |
+| AI | Groq / LLM integration |
+| Auth | JWT + bcrypt |
+| DevOps | Docker Compose |
 
----
+## Local Development
 
-## 🚀 Quick Start (local)
+Requirements: Docker Desktop, Python 3.11, Node.js 18+.
 
-> Requires: Docker Desktop running, Python 3.11, Node 18+.
-
-### 1. Start Postgres + Redis
-```bash
-docker compose up -d db redis
-```
-
-### 2. Backend (FastAPI on :8001)
-```bash
-cd backend
-python -m venv .venv
-./.venv/Scripts/python -m pip install -r requirements.txt   # Windows
-# source .venv/bin/activate && pip install -r requirements.txt  # macOS/Linux
-.venv/Scripts/python -m uvicorn app.main:app --port 8001 --reload
-```
-Tables auto-create and seed on first boot (admin, 3 plans, blog posts, sample messages).
-
-### 3. Frontend (Next.js on :3001)
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-Open **http://localhost:3001** · API docs at **http://localhost:8001/docs**
-
-> **Ports** are 5433 (db), 6380 (redis), 8001 (api), 3001 (web) to avoid clashing with
-> other local projects. Change them in `docker-compose.yml` / `.env` / `.env.local` if needed.
-
-### One-command (all in Docker)
 ```bash
 docker compose up --build
 ```
 
----
+Or run backend and frontend separately using the project instructions and environment template.
 
-## 🔑 Default Admin
+> Never commit `.env`, API keys, passwords, SMTP credentials, or other secrets. Use `.env.example` for shareable configuration.
 
-| Field | Value |
-|---|---|
-| URL | **http://localhost:3001/admin** (hidden — no nav link, URL only) |
-| Email | `abdullah2w1w@gmail.com` |
-| Password | `Admin@123` |
+## Testing
 
-Change it any time at **Admin → Settings**.
+The repository includes an end-to-end backend smoke-test workflow covering the application's API surface and AI support integration.
 
----
+## Portfolio Value
 
-## ✨ Features
+This project demonstrates **AI-integrated full-stack engineering**: API design, authentication, databases, caching, asynchronous workflows, LLM integration, frontend development, and containerized deployment.
 
-- **User accounts** — self-service register + login (bcrypt-hashed passwords).
-- **Subscriptions** — buy, extend, and cancel plans; emails fire on every change.
-- **Email automation (SMTP)** — welcome, subscription confirmation, admin notification,
-  cancellation, and expiry emails — all sent in the background (fast responses).
-- **AI Support Assistant** — floating chat on every page, for **everyone** (account or not),
-  powered by Groq; escalates to a contact form ("talk to a human") that lands in the admin inbox.
-- **Blog** — public blog + full admin editor.
-- **Admin panel (URL-only)** — dashboard, subscriptions CRUD + CSV export, message replies,
-  full user management (create / edit / promote / deactivate / reset-password / delete),
-  blog management, and admin self change-password.
-- **Performance** — `next/image` (lazy WebP), Redis caching on plans, gzip, skeleton loaders,
-  self-hosted fonts via `next/font`, background email so checkout never blocks.
-- **Security** — JWT auth + refresh rotation, Redis-backed rate limiting, role guards.
+## Author
 
----
-
-## 🗂️ Structure
-
-```
-bro2fullstack/
-├── backend/            FastAPI app (models, schemas, routers, services, tasks)
-│   ├── app/
-│   ├── smoke_test.py   end-to-end API test (57 checks)
-│   └── requirements.txt
-├── frontend/           Next.js 14 app (app/, components/, lib/)
-├── docker-compose.yml
-├── .env / .env.example
-└── README.md
-```
-
----
-
-## 🧪 Testing
-
-With the backend running:
-```bash
-cd backend && .venv/Scripts/python smoke_test.py
-```
-Exercises every endpoint + the Groq chatbot (57 assertions).
-
----
-
-## ⚠️ Security note
-
-The local `.env` (gitignored) contains live Groq + Gmail credentials for development.
-**Rotate them before going public** and never commit `.env`.
+**Abdullah Naveed** — AI / ML Engineer & Full-Stack Developer
